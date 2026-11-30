@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "categories",
     "suppliers",
     "stock_movements",
+     "orders",
 ]
 
 MIDDLEWARE = [
