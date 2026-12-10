@@ -7,6 +7,7 @@ from decimal import Decimal
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+from django.contrib.auth.models import User
 
 from products.models import Product
 from stock_movements.models import StockMovement
@@ -16,6 +17,14 @@ from stock_movements.services import record_stock_movement
 class StockMovementAPITests(APITestCase):
 
     def setUp(self):
+
+        self.user = User.objects.create_user(
+               username="stock_test_user",
+               password="TestPass@123"
+        )
+
+        self.client.force_authenticate(user=self.user)
+
         self.product = Product.objects.create(
             name="Test Laptop",
             sku="TEST-LAP-001",

@@ -14,6 +14,7 @@ from rest_framework.decorators import action
 class OrderViewSet(viewsets.ModelViewSet):
 
     http_method_names = ["get", "post", "head", "options"]
+    
     queryset = Order.objects.prefetch_related(
         "items__product"
     ).all().order_by("-id")
