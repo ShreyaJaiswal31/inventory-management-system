@@ -8,7 +8,7 @@ from rest_framework.exceptions import ValidationError
 from .models import StockMovement
 from .serializers import StockMovementSerializer
 from .services import record_stock_movement
-
+from accounts.permissions import StockPermission
 
 class StockMovementViewSet(viewsets.ModelViewSet):
 
@@ -17,6 +17,7 @@ class StockMovementViewSet(viewsets.ModelViewSet):
     ).all().order_by("-id")
 
     serializer_class = StockMovementSerializer
+    permission_classes = [StockPermission]
 
     def create(self, request, *args, **kwargs):
 

@@ -12,7 +12,7 @@ from django.contrib.auth.models import User
 from products.models import Product
 from stock_movements.models import StockMovement
 from stock_movements.services import record_stock_movement
-
+from accounts.models import UserProfile
 
 class StockMovementAPITests(APITestCase):
 
@@ -21,6 +21,11 @@ class StockMovementAPITests(APITestCase):
         self.user = User.objects.create_user(
                username="stock_test_user",
                password="TestPass@123"
+        )
+
+        UserProfile.objects.create(
+                user=self.user,
+                role=UserProfile.Role.ADMIN
         )
 
         self.client.force_authenticate(user=self.user)

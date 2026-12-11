@@ -9,11 +9,13 @@ from .models import Order
 from .serializers import OrderSerializer
 from .services import create_order, confirm_order
 from rest_framework.decorators import action
+from accounts.permissions import OrderPermission
 
 
 class OrderViewSet(viewsets.ModelViewSet):
 
     http_method_names = ["get", "post", "head", "options"]
+    permission_classes = [OrderPermission]
     
     queryset = Order.objects.prefetch_related(
         "items__product"

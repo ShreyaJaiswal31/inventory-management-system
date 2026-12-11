@@ -2,7 +2,7 @@
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
-
+from .models import UserProfile
 
 class RegisterSerializer(serializers.ModelSerializer):
 
@@ -32,4 +32,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         return value.lower()
 
     def create(self, validated_data):
-        return User.objects.create_user(**validated_data)
+        user = User.objects.create_user(**validated_data)
+         
+        UserProfile.objects.create(user=user,
+                                    role=UserProfile.Role.VIEWER)
+
+        return user

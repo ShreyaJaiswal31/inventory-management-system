@@ -5,8 +5,8 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 from django.contrib.auth.models import User
-
 from .models import Product
+from accounts.models import UserProfile
 
 
 class ProductAPITests(APITestCase):
@@ -17,6 +17,11 @@ class ProductAPITests(APITestCase):
             username="product_test_user",
             password="TestPass@123"
         )
+
+        UserProfile.objects.create(
+            user=self.user,
+            role=UserProfile.Role.ADMIN
+    )
 
         self.client.force_authenticate(user=self.user)
         
